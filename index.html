@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎓 ยินดีกับ เมษาจบ การศึกษา!</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #f472b6;
+    --rose: #fb7185;
+    --blush: #fce7f3;
+    --cream: #fff9f5;
+    --gold: #f59e0b;
+    --white: #ffffff;
+    --text: #4a1942;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  .petal {
+    position: fixed;
+    font-size: 1.2rem;
+    animation: fall linear infinite;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+  }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(160deg, #fff0f8 0%, #fce7f3 40%, #fff3e8 100%);
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,114,182,0.15) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+
+  .crown {
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #c2185b, #f472b6, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    color: #b06090;
+    margin-bottom: 2rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  #grad-name {
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    color: #c2185b;
+    font-weight: 600;
+    margin-top: 0.5rem;
+  }
+
+  /* Reveal animation for secondary sections */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal.visible .photo-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .photo-card {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .photo-section {
+    padding: 4rem 1.5rem;
+    background: white;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .photo-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(244,114,182,0.35), transparent 55%),
+                radial-gradient(circle at 70% 60%, rgba(245,158,11,0.28), transparent 50%);
+    mix-blend-mode: screen;
+    opacity: 0.9;
+    animation: floatBg 12s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    text-align: center;
+    color: var(--text);
+    margin-bottom: 2.5rem;
+  }
+  .section-title span { color: var(--pink); }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .photo-card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    background: var(--blush);
+    box-shadow: 0 4px 20px rgba(244,114,182,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+  .photo-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(244,114,182,0.35);
+  }
+  .photo-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .message-section {
+    padding: 4rem 1.5rem;
+    background: linear-gradient(135deg, #fdf4ff, #fff9f5);
+    text-align: center;
+  }
+
+  .message-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 2rem;
+    padding: 2.5rem;
+    box-shadow: 0 8px 40px rgba(244,114,182,0.15);
+    position: relative;
+  }
+  .message-card::before {
+    content: '❝';
+    position: absolute;
+    top: -1rem; left: 1.5rem;
+    font-size: 5rem;
+    color: var(--blush);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .message-text {
+    font-size: 1.1rem;
+    line-height: 2;
+    color: #5a2d5a;
+    font-weight: 300;
+  }
+
+  .from-text {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--pink);
+    font-style: italic;
+  }
+
+  .flower-field {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bloom {
+    position: absolute;
+    bottom: -60px;
+    animation: bloomRise linear infinite;
+    opacity: 0;
+    filter: drop-shadow(0 0 6px rgba(244,114,182,0.5));
+  }
+  @keyframes bloomRise {
+    0%   { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+    10%  { opacity: 0.9; }
+    80%  { opacity: 0.7; }
+    100% { transform: translateY(-105vh) rotate(360deg) scale(1.1); opacity: 0; }
+  }
+
+  .gift-section {
+    padding: 4rem 1.5rem;
+    background: white;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .gift-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 40%, rgba(59,130,246,0.16), transparent 55%),
+                radial-gradient(circle at 80% 30%, rgba(236,72,153,0.18), transparent 50%);
+    mix-blend-mode: screen;
+    opacity: 0.9;
+    animation: floatBg 14s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .gift-box {
+    max-width: 400px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #fdf2f8, #fff9f0);
+    border: 2px dashed #f9a8d4;
+    border-radius: 2rem;
+    padding: 3rem 2rem;
+  }
+
+  .gift-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: wiggle 3s ease-in-out infinite;
+    display: block;
+  }
+  @keyframes wiggle {
+    0%,100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  .gift-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .gift-desc {
+    font-size: 0.9rem;
+    color: #a07080;
+    margin-bottom: 2rem;
+  }
+
+  .btn-gift {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #f472b6, #fb7185);
+    color: white;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 0.9rem 2.5rem;
+    border-radius: 3rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(244,114,182,0.4);
+    transition: all 0.3s ease;
+  }
+  .btn-gift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(244,114,182,0.6);
+  }
+
+  .btn-photo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #f472b6, #fb7185);
+    color: white;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    border-radius: 2.5rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(244,114,182,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-photo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(244,114,182,0.35);
+  }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(74,25,66,0.65);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 2rem;
+    padding: 2rem;
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+  }
+  .modal::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #ff6b35, #f7931e, #ff6b35);
+  }
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes floatBg {
+    0% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(20px,-18px) scale(1.05); }
+    100% { transform: translate(-15px,22px) scale(1); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    background: none; border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #b06090;
+  }
+
+  .truemoney-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.3rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .modal-sub {
+    font-size: 0.85rem;
+    color: #a07080;
+    margin-bottom: 0.5rem;
+  }
+
+  /* SVG Envelope */
+  .envelope-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0.5rem auto 0.3rem;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+
+  .envelope-svg-wrap {
+    position: relative;
+    width: 200px;
+    height: 140px;
+    filter: drop-shadow(0 8px 20px rgba(255,107,53,0.35));
+    transition: transform 0.2s ease;
+  }
+  .envelope-svg-wrap:hover { transform: scale(1.05); }
+  .envelope-svg-wrap:active { transform: scale(0.97); }
+
+  .env-flap-group {
+    transform-origin: 100px 20px;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .envelope-wrap.opened .env-flap-group {
+    transform: rotateX(-180deg);
+  }
+
+  .env-card {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%) translateY(60px);
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.34,1.5,0.64,1) 0.35s,
+                opacity 0.4s ease 0.35s;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .envelope-wrap.opened .env-card {
+    transform: translateX(-50%) translateY(10px);
+    opacity: 1;
+  }
+  .env-card-inner {
+    background: linear-gradient(135deg, #fff7ed, #fde68a);
+    border: 2px solid #fbbf24;
+    border-radius: 0.75rem;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #92400e;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(251,191,36,0.45);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .env-tap-hint {
+    font-size: 0.78rem;
+    color: #c07090;
+    margin-top: 0.5rem;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .btn-receive-wrap {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease 0.5s;
+  }
+  .btn-receive-wrap.show { max-height: 200px; }
+
+  .btn-open-truemoney {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 0.8rem;
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    color: white;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 0.85rem 1.5rem;
+    border-radius: 3rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(255,107,53,0.4);
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+  .btn-open-truemoney:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255,107,53,0.55);
+  }
+
+  .modal-note {
+    margin-top: 0.8rem;
+    font-size: 0.75rem;
+    color: #c9a0b0;
+    line-height: 1.6;
+  }
+
+  footer {
+    padding: 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, #fce7f3, #fff9f5);
+    font-size: 0.85rem;
+    color: #b06090;
+  }
+
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  @media (max-width: 480px) {
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div id="petals"></div>
+
+<section class="hero">
+  <div class="crown">🎓</div>
+  <h1 class="hero-title">ยินดีด้วยนะ<br>พี่สุดสวย!</h1>
+  <p class="hero-sub">จบแล้วนะพี่! ✨ ปริญญาตรีสำเร็จ!</p>
+  <p id="grad-name">นางสาวปณิฐตรา ปฏิญญาบัณฑิต</p>
+</section>
+
+<section class="photo-section reveal">
+  <h2 class="section-title">ภาพขโมยจากFacebook<span>คุณหญิงสง่างาม🌸</span></h2>
+  <div class="photo-grid" id="photo-grid"></div>
+  <div style="text-align:center; margin-top:1.5rem;">
+    <button class="btn-photo" onclick="shufflePhotos()">🔀 สลับรูปใหม่</button>
+  </div>
+  <div style="text-align:center; margin-top:1rem;">
+    <span style="font-size:0.85rem; color:#b06090;">💡 กดปุ่มสลับรูปได้</span>
+  </div>
+</section>
+
+<section class="message-section reveal">
+  <h2 class="section-title">จากใจ <span>น้องก้อง 💌</span></h2>
+  <div class="message-card">
+    <p class="message-text">
+      วันนี้คงเป็นวันที่มีความหมายสำหรับพี่<br>
+      ครั้งก่อนผมไม่ได้ไป🙏<br>
+      และครั้งนี้ผมก็ไม่ได้ไปเช่นเดียวกัน🙏😫<br>
+      จะต่างตรงที่ผมจะแสดงความยินดีกับพี่ด้วยความจิงใจของผมแทน<br><br>
+      ขอแสดงความยินดีด้วยนะครับ<br>
+      กับการเรียนจบตลอด 4 ปีที่ผ่านมา 🌸<br>
+      น้องคนนี้ดีใจกับพี่ด้วยนะครับ🥳
+    </p>
+    <p class="from-text">— จากคนที่เป็นน้องไม่ได้เรื่อง 💗</p>
+  </div>
+</section>
+
+<div class="flower-field" id="flower-field"></div>
+
+<section class="gift-section">
+  <h2 class="section-title">ของขวัญ <span>จากใจ 🎁</span></h2>
+  <div class="gift-box">
+    <span class="gift-icon">🧧</span>
+    <h3 class="gift-title">ซองของขวัญสำหรับพี่สาวคนเดียว</h3>
+    <p class="gift-desc">กดรับได้เลยนะ ส่งพร้อมความฮัก 💕</p>
+    <button class="btn-gift" onclick="openModal()">🧧 รับของขวัญ</button>
+  </div>
+</section>
+
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="truemoney-badge">💛 TrueMoney Wallet</div>
+    <h3 class="modal-title">ซองของขวัญมาแล้ว!</h3>
+    <p class="modal-sub">แตะซองเพื่อเปิด 🎉</p>
+
+    <div class="envelope-wrap" id="envelope-wrap" onclick="openEnvelope()">
+      <div class="env-card">
+        <div class="env-card-inner">🎁 ของขวัญจากใจ 💛</div>
+      </div>
+      <div class="envelope-svg-wrap">
+        <svg width="200" height="140" viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.05"/>
+            </linearGradient>
+            <linearGradient id="flapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffad5c"/>
+              <stop offset="100%" stop-color="#e8732a"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="20" width="200" height="120" rx="10" ry="10" fill="#f7931e"/>
+          <rect x="0" y="20" width="200" height="120" rx="10" ry="10" fill="url(#bodyGrad)"/>
+          <polygon points="0,140 0,30 95,95" fill="#e8732a" opacity="0.6"/>
+          <polygon points="200,140 200,30 105,95" fill="#e8732a" opacity="0.6"/>
+          <polygon points="0,140 200,140 100,88" fill="#d4661a" opacity="0.45"/>
+          <g class="env-flap-group">
+            <polygon points="0,20 200,20 100,88" fill="#ff8c42"/>
+            <polygon points="0,20 200,20 100,88" fill="url(#flapGrad)" opacity="0.5"/>
+            <polygon points="0,20 200,20 100,88" fill="none" stroke="#fff" stroke-width="0.5" opacity="0.25"/>
+          </g>
+          <ellipse cx="68" cy="52" rx="32" ry="10" fill="white" opacity="0.07"/>
+        </svg>
+      </div>
+      <p class="env-tap-hint" id="tap-hint">👆 แตะซองเพื่อเปิด</p>
+    </div>
+
+    <div class="btn-receive-wrap" id="receive-wrap">
+      <a class="btn-open-truemoney" id="tm-gift-link" href="#" target="_blank">
+        💛 รับของขวัญเลย!
+      </a>
+      <p class="modal-note">
+        กดปุ่มเพื่อรับซองผ่าน TrueMoney Wallet 🧧<br>
+        เงินเข้า Wallet ทันทีเลยนะ 🌸<br>
+        ปล. ผมแนะนำให้โอนผ่าน QR code ในแอป TrueMoney จะได้
+        ไม่โดนหักค่าธรรมเนียม 📱
+      </p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>🌸 สร้างด้วยความรักและความภูมิใจ 🌸</p>
+  <p style="margin-top:0.3rem; opacity:0.6;">เพื่อพี่เพียงคนเดียว 🎓</p>
+</footer>
+
+<canvas class="confetti-container" id="confetti-canvas"></canvas>
+
+<script>
+// ========= CONFIG — แก้ตรงนี้ =========
+const GRAD_NAME = "เมษา";
+
+// ← วาง URL ซอง TrueMoney ที่นี่
+// ตัวอย่าง: "https://gift.truemoney.com/campaign/?v=XXXXXXXXXX"
+const TRUEMONEY_GIFT_URL = "";
+
+const PHOTOS = [
+  "images/1.jpg",
+  "images/2.jpg",
+  "images/3.jpg",
+  "images/4.jpg",
+  "images/5.jpg",
+  "images/6.jpg",
+  "images/7.jpg",
+  "images/8.jpg",
+];
+// =====================================
+
+document.getElementById('grad-name').textContent = GRAD_NAME;
+document.getElementById('tm-gift-link').href = TRUEMONEY_GIFT_URL;
+
+function renderPhotos() {
+  const grid = document.getElementById('photo-grid');
+  grid.innerHTML = '';
+  PHOTOS.forEach((src, i) => {
+    const card = document.createElement('div');
+    card.className = 'photo-card';
+    card.innerHTML = `<img src="${src}" alt="รูปที่ ${i+1}" loading="lazy">`;
+    grid.appendChild(card);
+  });
+}
+
+function shufflePhotos() {
+  for (let i = PHOTOS.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [PHOTOS[i], PHOTOS[j]] = [PHOTOS[j], PHOTOS[i]];
+  }
+  renderPhotos();
+}
+
+renderPhotos();
+
+// Flowers
+const flowers = ['🌸','🌺','🌼','🌷','💐','🪷','✿','❀'];
+const field = document.getElementById('flower-field');
+for (let i = 0; i < 22; i++) {
+  const f = document.createElement('div');
+  f.className = 'bloom';
+  f.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+  f.style.left = Math.random() * 100 + 'vw';
+  f.style.animationDuration = (8 + Math.random() * 12) + 's';
+  f.style.animationDelay = (Math.random() * 14) + 's';
+  f.style.fontSize = (1.2 + Math.random() * 1.8) + 'rem';
+  field.appendChild(f);
+}
+
+// Petals
+const petals = ['🌸','🌺','✨','🌷','💮','⭐','🌼'];
+const container = document.getElementById('petals');
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petals[Math.floor(Math.random() * petals.length)];
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (6 + Math.random() * 10) + 's';
+  p.style.animationDelay = (Math.random() * 10) + 's';
+  p.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+  container.appendChild(p);
+}
+
+// Envelope
+let envelopeOpened = false;
+function openEnvelope() {
+  if (envelopeOpened) return;
+  envelopeOpened = true;
+  document.getElementById('envelope-wrap').classList.add('opened');
+  document.getElementById('tap-hint').style.display = 'none';
+  setTimeout(() => {
+    document.getElementById('receive-wrap').classList.add('show');
+  }, 700);
+  launchConfetti();
+}
+
+// Modal
+function openModal() {
+  envelopeOpened = false;
+  document.getElementById('envelope-wrap').classList.remove('opened');
+  document.getElementById('receive-wrap').classList.remove('show');
+  document.getElementById('tap-hint').style.display = '';
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+// Confetti
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const pieces = Array.from({length: 90}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    r: Math.random() * 8 + 4,
+    d: Math.random() * 80,
+    color: ['#f472b6','#fb7185','#f59e0b','#a78bfa','#34d399','#60a5fa','#fbbf24','#ff6b35'][Math.floor(Math.random()*8)],
+    tilt: Math.random() * 10 - 10,
+    tiltAngle: 0,
+    tiltSpeed: Math.random() * 0.1 + 0.05,
+  }));
+
+  let frame = 0;
+  function draw() {
+    if (frame++ > 200) { ctx.clearRect(0,0,canvas.width,canvas.height); return; }
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      p.tiltAngle += p.tiltSpeed;
+      p.y += Math.cos(p.d + frame * 0.05) + 2;
+      p.x += Math.sin(frame * 0.02) * 0.5;
+      p.tilt = Math.sin(p.tiltAngle) * 15;
+      ctx.beginPath();
+      ctx.fillStyle = p.color;
+      ctx.ellipse(p.x, p.y, p.r, p.r/2, p.tilt * Math.PI/180, 0, 2*Math.PI);
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// Scroll reveal for the “หน้าสอง” และ “หน้าสาม” sections
+function setupScrollReveal() {
+  const revealTargets = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+
+      // สร้างสเต็กการ์ดเล็กๆ ให้ดูไล่ลำดับกัน
+      const cards = entry.target.querySelectorAll('.photo-card');
+      cards.forEach((card, idx) => {
+        card.style.transitionDelay = `${idx * 0.05}s`;
+      });
+
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.25 });
+
+  revealTargets.forEach(el => observer.observe(el));
+}
+
+setupScrollReveal();
+</script>
+</body>
+</html>
